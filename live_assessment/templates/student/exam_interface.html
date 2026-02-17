@@ -1,0 +1,35 @@
+<div style="max-width: 800px; margin: 0 auto; font-family: sans-serif;">
+    <div style="display: flex; justify-content: space-between; padding: 20px; background: #f0f0f0;">
+        <strong>Exam: {{ session.parent_exam.course.course_name }}</strong>
+        <span>Queston {{ index|add:1 }} of {{ total }}</span>
+    </div>
+
+    <div style="padding: 40px; border: 1px solid #ddd; margin-top: 20px;">
+        <h3>{{ question.question_desc }}</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="hidden" name="question_id" value="{{ question.id }}">
+            <input type="hidden" name="current_index" value="{{ index }}">
+
+            <div style="margin: 20px 0;">
+                {% for option in options %}
+                <label
+                    style="display: block; padding: 10px; border: 1px solid #eee; margin-bottom: 5px; cursor: pointer;">
+                    <input type="radio" name="answer" value="{{ option }}" required>
+                    {{ option }}
+                </label>
+                {% empty %}
+                <textarea name="answer" placeholder="Type your answer here..." rows="5" style="width: 100%;"
+                    required></textarea>
+                {% endfor %}
+            </div>
+
+            <button type="submit"
+                style="background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+                Save & Next >
+            </button>
+        </form>
+    </div>
+</div>

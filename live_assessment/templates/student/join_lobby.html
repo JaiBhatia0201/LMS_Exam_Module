@@ -1,0 +1,16 @@
+<div style="text-align: center; margin-top: 100px;">
+    <h1>Enter Exam PIN</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="access_code" placeholder="X7K-9P2"
+            style="font-size: 20px; padding: 10px; text-transform: uppercase;">
+        <br><br>
+        <button type="submit" style="padding-block: 10px 20px; font-size: 18px; cursor: pointer;">Join Session</button>
+    </form>
+
+    {% if messages %}
+    {% for message in messages %}
+    <p style="color: red;">{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+</div>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <h2>Bulk Question Importer (Aiken Format)</h2>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div style="color: green;">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Select .txt File:</label>
+        <input type="file" name="question_file" accept=".txt" required>
+        <br><br>
+        <button type="submit">Upload & Parse</button>
+    </form>
+</body>
+
+</html>

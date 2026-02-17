@@ -1,0 +1,13 @@
+What is the output of print(2 * 3)?
+A. 5
+B. 6
+C. 23
+D. Error
+ANSWER: B
+
+Which keyword is used to define a function in Python?
+A. func
+B. define
+C. def
+D. function
+ANSWER: C

@@ -1,0 +1,15 @@
+<div style="text-align: center; margin-top: 100px; font-family: sans-serif;">
+    <h1>Waiting for Host</h1>
+    <p>You have joined <strong>{{ session.parent_exam.course.course_name }}</strong></p>
+    <p>Please wait for the professor to start the exam</p>
+
+    <div style="margin: 20px; font-size: 30px;">
+        ⏳
+    </div>
+
+    <script>
+        setTimeout(function () {
+            location.reload();
+        }, 3000);
+    </script>
+</div>

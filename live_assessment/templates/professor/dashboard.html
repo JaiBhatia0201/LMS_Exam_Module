@@ -1,0 +1,38 @@
+<div style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+    <h1>Exam Control Center</h1>
+
+    <div
+        style="background: #333; color: #fff; display: inline-block; padding: 20px 40px; font-size: 40px; border-radius: 10px; margin: 20px;">
+        PIN: {{ pin }}
+    </div>
+
+    <h3>Status: <span style="color: {% if session.status == 'LIVE' %}green{% else %}orange{% endif %};">
+    {{ session.get_status_display }}
+</span></h3>
+
+    <p>Students Joined: <strong>{{ student_count }}</strong></p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if session.status == 'LOBBY' %}
+        <button type="submit" name="action" value="start"
+            style="background: green; color: white; padding: 15px 30px; font-size: 20px; border: none; cursor: pointer;">
+            🚀 START EXAM
+        </button>
+        {% elif session.status == 'LIVE' %}
+        <button type="submit" name="action" value="end"
+            style="background: red; color: white; padding: 15px 30px; font-size: 20px; border: none; cursor: pointer;">
+            🛑 END EXAM
+        </button>
+        {% else %}
+        <button disabled>Exam Finished</button>
+        {% endif %}
+    </form>
+</div>
+
+<script>
+    setTimeout(function () {
+        location.reload();
+    }, 5000); 
+</script>
